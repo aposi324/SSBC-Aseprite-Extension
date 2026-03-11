@@ -2,15 +2,13 @@
 local extensionPath = app.fs.filePath(debug.getinfo(1).source:sub(2))
 package.path = extensionPath .. "/?.lua;" .. package.path
 
-app.alert("SSBC Plugin: Loading...")
-
 -- Import your modules
 local utils = require("modules/utils")
 local indexer = require("modules/indexer")
 local paletteSyncer = require("modules/palette-syncer")
 local errorChecker = require("modules/error-checker")
+
 function init(plugin)
-    app.alert("SSBC Plugin: init called")
     -- Create the SSBC top-level menu
     plugin:newMenuGroup{
         id="ssbc_menu",
