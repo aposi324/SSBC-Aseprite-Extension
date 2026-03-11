@@ -1,0 +1,20 @@
+{
+  "name": "ssbc",
+  "displayName": "SSBC Extension",
+  "description": "Various Scripts to help with SSBC",
+  "version": "0.1",
+  "contributors": [ ],
+  "publisher": "~",
+  "license": "CC-BY-4.0",
+  "categories": [ "Scripts" ],
+  "contributes": {
+    "scripts": [
+      { "path": "./main.lua" }
+    ]
+  },
+  "extension": {
+    "scripts": {
+      "main": "./main.lua"
+    }
+  }
+}
