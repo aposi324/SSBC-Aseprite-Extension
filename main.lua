@@ -7,6 +7,7 @@ local utils = require("modules/utils")
 local indexer = require("modules/indexer")
 local paletteSyncer = require("modules/palette-syncer")
 local errorChecker = require("modules/error-checker")
+local metalConverter = require("modules/metal-converter")
 
 function init(plugin)
     -- Create the SSBC top-level menu
@@ -43,6 +44,17 @@ function init(plugin)
             if app.activeSprite then errorChecker.checkForPaletteErrors(app.activeSprite) end
         end
     }
+
+    plugin:newCommand{
+    id="SSBCConvertToMetal",
+    title="Convert to Metal Palette",
+    group="ssbc_menu",
+    onclick=function()
+        if app.activeSprite then 
+            metalConverter.convertToMetal(app.activeSprite) 
+        end
+    end
+}
 end
 
 function exit(plugin)
